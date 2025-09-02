@@ -15,7 +15,6 @@ job "csi-ntnx-controller" {
       }
       config {
         image = "ghcr.io/olljanat/ntnx-csi4nomad:3.3.4"
-        privileged = true
       }
       env {
         CSI_VOLUME_CATEGORIES="NomadCluster/demo;00000000-0000-0000-0000-000000000000"
