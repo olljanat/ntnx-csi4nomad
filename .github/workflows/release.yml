@@ -1,0 +1,32 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      plugin_version:
+        description: 'Nutanix CSI plugin version'
+        default: '3.3.4'
+        required: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        run: |
+          if [[ -z "$GHCR_TOKEN" ]]; then
+            export GHCR_TOKEN="${{ secrets.GITHUB_TOKEN }}"
+          fi
+          echo "${GHCR_TOKEN}" | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
+
+      - name: build release artifacts
+        run: |
+          docker build . -t ghcr.io/${{ github.repository_owner }}/ntnx-csi4nomad:${{ github.event.inputs.plugin_version }} --build-arg PLUGIN_VERSION=${{ github.event.inputs.plugin_version }}
+          docker push ghcr.io/${{ github.repository_owner }}/ntnx-csi4nomad:${{ github.event.inputs.plugin_version }}

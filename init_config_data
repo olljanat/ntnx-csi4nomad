@@ -1,0 +1,5 @@
+{
+    "associateCategoriesToVolume": true,
+    "kubernetesClusterDeploymentType": "non-bare-metal",
+    "usePC": true
+}
