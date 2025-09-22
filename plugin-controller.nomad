@@ -1,9 +1,5 @@
 job "csi-ntnx-controller" {
   type = "system"
-  constraint {
-    operator = "distinct_hosts"
-    value = true
-  }
 
   group "controller" {
     # count = 2
@@ -17,13 +13,13 @@ job "csi-ntnx-controller" {
         image = "ghcr.io/olljanat/ntnx-csi4nomad:3.3.4"
       }
       env {
-        CSI_VOLUME_CATEGORIES="NomadCluster/demo;00000000-0000-0000-0000-000000000000"
-        CSI_PLUGIN_TYPE="CONTROLLER_PLUGIN"
-        CSI_SECRET_DIR="/secrets"
-        CLUSTER_ID="00000000-0000-0000-0000-000000000000"
-        PC_ID="00000000-0000-0000-0000-000000000000"
-        NODE_IP="${attr.unique.network.ip-address}"
-        NODE_ID="${attr.unique.hostname}"
+        CSI_VOLUME_CATEGORIES = "NomadCluster/demo;00000000-0000-0000-0000-000000000000"
+        CSI_PLUGIN_TYPE       = "CONTROLLER_PLUGIN"
+        CSI_SECRET_DIR        = "/secrets"
+        CLUSTER_ID            = "00000000-0000-0000-0000-000000000000"
+        PC_ID                 = "00000000-0000-0000-0000-000000000000"
+        NODE_IP               = "${attr.unique.network.ip-address}"
+        NODE_ID               = "${attr.unique.hostname}"
       }
       template {
         data        = "10.10.10.100:9440:svc_ntnx_nomad-csi:P@ssw0rd!"
