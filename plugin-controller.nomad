@@ -16,7 +16,6 @@ job "csi-ntnx-controller" {
         CSI_VOLUME_CATEGORIES = "NomadCluster/demo;00000000-0000-0000-0000-000000000000"
         CSI_PLUGIN_TYPE       = "CONTROLLER_PLUGIN"
         CSI_SECRET_DIR        = "/secrets"
-        CLUSTER_ID            = "00000000-0000-0000-0000-000000000000"
         PC_ID                 = "00000000-0000-0000-0000-000000000000"
         NODE_IP               = "${attr.unique.network.ip-address}"
         NODE_ID               = "${attr.unique.hostname}"
