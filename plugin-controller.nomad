@@ -1,8 +1,8 @@
 job "csi-ntnx-controller" {
-  type = "system"
+  type = "service"
 
   group "controller" {
-    # count = 2
+    count = 2
     task "csi-ntnx-controller" {
       driver = "docker"
       csi_plugin {
@@ -10,7 +10,7 @@ job "csi-ntnx-controller" {
         type = "controller"
       }
       config {
-        image = "ghcr.io/olljanat/ntnx-csi4nomad:3.3.4"
+        image = "ghcr.io/olljanat/ntnx-csi4nomad:3.3.4-2"
       }
       env {
         CSI_VOLUME_CATEGORIES = "NomadCluster/demo;00000000-0000-0000-0000-000000000000"

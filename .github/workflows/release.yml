@@ -28,5 +28,5 @@ jobs:
 
       - name: build release artifacts
         run: |
-          docker build . -t ghcr.io/${{ github.repository_owner }}/ntnx-csi4nomad:${{ github.event.inputs.plugin_version }} --build-arg PLUGIN_VERSION=${{ github.event.inputs.plugin_version }}
-          docker push ghcr.io/${{ github.repository_owner }}/ntnx-csi4nomad:${{ github.event.inputs.plugin_version }}
+          docker build . -t ghcr.io/${{ github.repository_owner }}/ntnx-csi4nomad:${{ github.event.inputs.plugin_version }}-2 --build-arg PLUGIN_VERSION=${{ github.event.inputs.plugin_version }}
+          docker push ghcr.io/${{ github.repository_owner }}/ntnx-csi4nomad:${{ github.event.inputs.plugin_version }}-2

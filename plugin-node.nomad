@@ -9,7 +9,7 @@ job "csi-ntnx-node" {
         type = "node"
       }
       config {
-        image      = "ghcr.io/olljanat/ntnx-csi4nomad:3.3.4"
+        image      = "ghcr.io/olljanat/ntnx-csi4nomad:3.3.4-2"
         privileged = true
       }
       env {
